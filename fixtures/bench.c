@@ -11,6 +11,11 @@
 #define BENCH_SHIFT 0
 #endif
 
+/* 轮次评审场景使用：稳定阶段之前最近一个水位样本的毫米偏置，默认 0 保持基线轨迹 */
+#ifndef BENCH_LEVEL_BIAS
+#define BENCH_LEVEL_BIAS 0
+#endif
+
 static uint64_t local_tick(unsigned int source, unsigned int milliseconds) {
     uint64_t origin = source == 1 ? 9007199254742000ULL : 9007199254755000ULL;
     return origin + milliseconds;
@@ -65,7 +70,7 @@ static void play(int line, unsigned int number, unsigned int start, int target, 
     if (strcmp(mode, "loss") == 0 && line == 1) {
         event(2, "loss", start + 10, 0, 2, 0);
     }
-    event(1, "level", start + 12, 0, target - 3, 0);
+    event(1, "level", start + 12, 0, target - 3 + BENCH_LEVEL_BIAS, 0);
     planned_ms = start + 14 + (line == 1 ? BENCH_SHIFT : 0);
     if (strcmp(mode, "cancel") == 0 && line == 1) {
         ls_cancel();

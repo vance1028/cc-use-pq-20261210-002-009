@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "campaign": "independent-canal-07",
+  "tickHz": 1000,
+  "maxDriftPpm": 250,
+  "maxAnchorSpanNs": "90000000",
+  "maxPhaseDeltaNs": "9000000",
+  "maxLevelDeltaMm": 5,
+  "cycles": [
+    {
+      "lane": 1,
+      "cycle": 1,
+      "setpointMm": 180,
+      "direction": "rise"
+    },
+    {
+      "lane": 2,
+      "cycle": 1,
+      "setpointMm": 120,
+      "direction": "fall"
+    }
+  ],
+  "feedback": {
+    "drive": [
+      "ls_drive"
+    ],
+    "settle": [
+      "ls_settle"
+    ],
+    "finish": [
+      "ls_finish",
+      "ls_cancel"
+    ]
+  },
+  "envelope": {
+    "driveNs": "7000000",
+    "settleNs": "21000000",
+    "finishNs": "27000000",
+    "sampleGapNs": "12000000",
+    "settleErrorMm": 5
+  }
+}

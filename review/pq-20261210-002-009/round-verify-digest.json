@@ -1,0 +1,294 @@
+{
+  "verified": true,
+  "digest": "aae2e13f8ff1152d3edbecc4ca42b08d0fbdb2119e0bac26f1d30d4f26f83ef1",
+  "round": "pq-20261210-002-009",
+  "campaign": "indoor-canal",
+  "reviewStatus": "incomplete",
+  "receipt": null,
+  "audit": {
+    "reviewStatus": "incomplete",
+    "rosterCount": 8,
+    "comparedVariantCount": 6,
+    "countsByEndState": {
+      "different": 4,
+      "equivalent": 1,
+      "inconclusive": 1,
+      "missing": 1,
+      "inadmissible": 1
+    },
+    "findings": [
+      {
+        "code": "registered-resend-collapsed",
+        "severity": "info",
+        "candidateId": "C-DRIVE",
+        "variantId": "v1",
+        "message": "已登记提交 SUB-DRV-01 的重送（DLV-DRIVE-02-RESEND）与首件内容完全一致，已折叠，未成为第二个候选",
+        "details": {
+          "candidateId": "C-DRIVE",
+          "variantId": "v1",
+          "reason": "registered-resend",
+          "primaryDeliveryId": "DLV-DRIVE-01",
+          "collapsedDeliveryIds": [
+            "DLV-DRIVE-02-RESEND"
+          ],
+          "fingerprint": {
+            "captureSha256": "6996b7a9fa40b4db1048f8c06d1081c1f5fdd08362be5b546a183c748a990982",
+            "elfSha256": "6218d5470a1faca654617c7af5e526d47f30bcae61c29add8a966e15c47e5dbf",
+            "build": "977766edea996fcd893f307ab2a80dd09cc6876b"
+          }
+        }
+      },
+      {
+        "code": "independent-plan-declined",
+        "severity": "notice",
+        "candidateId": "C-STRAY",
+        "deliveryId": "DLV-STRAY-01",
+        "message": "候选 C-STRAY 误交独立计划 materials/C-STRAY/independent-plan.json（campaign=independent-canal-07）；该计划未参与对照，本轮所有候选共用计划 afe1950b633e",
+        "details": {
+          "sourcePath": "materials/C-STRAY/independent-plan.json",
+          "campaign": "independent-canal-07",
+          "digest": "80e1b981191353ffc8b9e3100031dff2e256398a582024cf06a9ea06f44ffec2",
+          "roundPlanDigest": "afe1950b633e97d40dee454e2c468664ce0d23b46b6d87fea1f09b574045131e",
+          "used": false
+        }
+      },
+      {
+        "code": "unexplained-collection",
+        "severity": "evidence",
+        "candidateId": "C-WILD",
+        "variantId": "v1",
+        "message": "候选 C-WILD/v1 含未完全解释的采集（计划外线 1 条、地址归属异常 1 处、校时问题 0 处、无说明附加文件 1 个）；受影响周期判为证据不足，其余完整周期结论保留",
+        "details": {
+          "candidateId": "C-WILD",
+          "variantId": "v1",
+          "unmanaged": 1,
+          "attribution": [
+            {
+              "seq": 6,
+              "lane": 1,
+              "cycle": 1,
+              "reason": "outside-image",
+              "address": "0x1",
+              "symbol": null
+            }
+          ],
+          "timing": [],
+          "issueReasons": {
+            "outside-image": 1,
+            "duplicate-drive": 1
+          },
+          "affectedCycles": [
+            {
+              "lane": 1,
+              "cycle": 1,
+              "state": "uncertain",
+              "issues": [
+                {
+                  "reason": "outside-image",
+                  "seq": 6
+                },
+                {
+                  "reason": "duplicate-drive",
+                  "seq": 6
+                }
+              ]
+            }
+          ],
+          "unexplainedAttachments": [
+            "materials/C-WILD/extra-export.txt"
+          ]
+        }
+      },
+      {
+        "code": "candidate-material-unreadable",
+        "severity": "evidence",
+        "candidateId": "C-BROKEN",
+        "deliveryId": "DLV-BROKEN-01",
+        "message": "送达材料无法读取或身份不符（identity/build-mismatch）：采集构建 ID 与提交的 ELF 不相符",
+        "details": {
+          "candidateId": "C-BROKEN",
+          "code": "build-mismatch",
+          "deliveryId": "DLV-BROKEN-01",
+          "message": "采集构建 ID 与提交的 ELF 不相符",
+          "stage": "identity"
+        }
+      },
+      {
+        "code": "roster-candidate-missing",
+        "severity": "audit",
+        "candidateId": "C-MISSING",
+        "message": "已列入本轮评审选定集合的候选 C-MISSING（not-delivered-11）没有任何送达材料；漏交一侧不得记为无异常",
+        "details": {
+          "claimedName": "not-delivered-11",
+          "group": "漏交组"
+        }
+      },
+      {
+        "code": "same-name-distinct-content",
+        "severity": "notice",
+        "message": "同名构建“gate-v3”对应 2 个已登记候选，且提交内容不同；各份材料的实际来源、构建 ID 与摘要见 nameCollisions",
+        "details": {
+          "claimedName": "gate-v3",
+          "candidateIds": [
+            "C-NAME-A",
+            "C-NAME-B"
+          ],
+          "distinctContent": true
+        }
+      }
+    ]
+  },
+  "panel": [
+    {
+      "candidateId": "C-DRIVE",
+      "claimedName": "drive-latency-probe",
+      "group": "驱动一组·甲",
+      "note": "会上报告最早出现驱动延迟",
+      "status": "compared",
+      "endState": "different",
+      "variantCount": 1,
+      "firstDivergence": {
+        "lane": 1,
+        "cycle": 1,
+        "stage": "drive",
+        "baselineDelayNs": "3000000",
+        "candidateDelayNs": "8000000",
+        "baselineMm": null,
+        "candidateMm": null,
+        "baselineSeq": 5,
+        "candidateSeq": 5
+      },
+      "envelopeCandidate": "outside-envelope",
+      "deliveryIds": [
+        "DLV-DRIVE-01",
+        "DLV-DRIVE-02-RESEND"
+      ]
+    },
+    {
+      "candidateId": "C-SENSOR",
+      "claimedName": "sensor-reading-probe",
+      "group": "传感一组·乙",
+      "note": "会上报告最先出现传感器读数变化",
+      "status": "compared",
+      "endState": "different",
+      "variantCount": 1,
+      "firstDivergence": {
+        "lane": 1,
+        "cycle": 1,
+        "stage": "level-at-settle",
+        "baselineDelayNs": null,
+        "candidateDelayNs": null,
+        "baselineMm": 177,
+        "candidateMm": 167,
+        "baselineSeq": 6,
+        "candidateSeq": 6
+      },
+      "envelopeCandidate": "outside-envelope",
+      "deliveryIds": [
+        "DLV-SENSOR-01"
+      ]
+    },
+    {
+      "candidateId": "C-NAME-A",
+      "claimedName": "gate-v3",
+      "group": "控制二组·甲",
+      "note": null,
+      "status": "compared",
+      "endState": "different",
+      "variantCount": 1,
+      "firstDivergence": {
+        "lane": 1,
+        "cycle": 1,
+        "stage": "drive",
+        "baselineDelayNs": "3000000",
+        "candidateDelayNs": "7000000",
+        "baselineMm": null,
+        "candidateMm": null,
+        "baselineSeq": 5,
+        "candidateSeq": 5
+      },
+      "envelopeCandidate": "within-envelope",
+      "deliveryIds": [
+        "DLV-NAME-A-01"
+      ]
+    },
+    {
+      "candidateId": "C-NAME-B",
+      "claimedName": "gate-v3",
+      "group": "控制二组·乙",
+      "note": "与 C-NAME-A 同名但提交内容不同",
+      "status": "compared",
+      "endState": "different",
+      "variantCount": 1,
+      "firstDivergence": {
+        "lane": 1,
+        "cycle": 1,
+        "stage": "level-at-settle",
+        "baselineDelayNs": null,
+        "candidateDelayNs": null,
+        "baselineMm": 177,
+        "candidateMm": 185,
+        "baselineSeq": 6,
+        "candidateSeq": 6
+      },
+      "envelopeCandidate": "within-envelope",
+      "deliveryIds": [
+        "DLV-NAME-B-01"
+      ]
+    },
+    {
+      "candidateId": "C-STRAY",
+      "claimedName": "plan-package-07",
+      "group": "计划协同组",
+      "note": "误交一份独立验收计划",
+      "status": "compared",
+      "endState": "equivalent",
+      "variantCount": 1,
+      "firstDivergence": null,
+      "envelopeCandidate": "within-envelope",
+      "deliveryIds": [
+        "DLV-STRAY-01"
+      ]
+    },
+    {
+      "candidateId": "C-WILD",
+      "claimedName": "wild-collection-09",
+      "group": "采集三组",
+      "note": "含未解释采集",
+      "status": "compared",
+      "endState": "inconclusive",
+      "variantCount": 1,
+      "firstDivergence": null,
+      "envelopeCandidate": "insufficient-evidence",
+      "deliveryIds": [
+        "DLV-WILD-01"
+      ]
+    },
+    {
+      "candidateId": "C-BROKEN",
+      "claimedName": "broken-material-12",
+      "group": "材料核验组",
+      "note": "送达采集与 ELF 构建身份不符",
+      "status": "inadmissible",
+      "endState": "inadmissible",
+      "variantCount": 0,
+      "firstDivergence": null,
+      "envelopeCandidate": null,
+      "deliveryIds": [
+        "DLV-BROKEN-01"
+      ]
+    },
+    {
+      "candidateId": "C-MISSING",
+      "claimedName": "not-delivered-11",
+      "group": "漏交组",
+      "note": "已列入本轮选定集合但未送达材料",
+      "status": "missing",
+      "endState": "missing",
+      "variantCount": 0,
+      "firstDivergence": null,
+      "envelopeCandidate": null,
+      "deliveryIds": []
+    }
+  ]
+}

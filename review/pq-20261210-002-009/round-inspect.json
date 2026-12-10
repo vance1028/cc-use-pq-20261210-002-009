@@ -1,0 +1,434 @@
+{
+  "digest": "aae2e13f8ff1152d3edbecc4ca42b08d0fbdb2119e0bac26f1d30d4f26f83ef1",
+  "format": "lockscope-round-dossier",
+  "round": "pq-20261210-002-009",
+  "campaign": "indoor-canal",
+  "plan": {
+    "campaign": "indoor-canal",
+    "canonicalSha256": "afe1950b633e97d40dee454e2c468664ce0d23b46b6d87fea1f09b574045131e",
+    "digest": "afe1950b633e97d40dee454e2c468664ce0d23b46b6d87fea1f09b574045131e",
+    "sourcePath": "plan.json",
+    "tickHz": 1000
+  },
+  "baseline": {
+    "build": "76fd818377f4683c10d539b98d1fde65046b6ad1",
+    "captureField": "baseline-capture",
+    "captureSha256": "6bffc72441e000bbdd5468696b5d2583f1a6fa407b9d8c2b169740bdf774b45a",
+    "elfField": "baseline-elf",
+    "elfSha256": "45cf35bd7348a1aefd18864e3c8f1028a49f9dc7ed770f61f395d7746f33b752",
+    "group": "基准组",
+    "id": "B0-common-run",
+    "label": "共同基准运行 B0（基准组同一段台架运行）",
+    "provenance": {
+      "note": "本轮全部候选对照所依据的唯一次基准运行与同一套验收计划",
+      "operator": "基准组",
+      "runId": "B0-20261210-009",
+      "source": "台架导出 LSC1 采集与受审 ELF，评审会前冻结"
+    },
+    "rate": 1000,
+    "records": 18,
+    "sourcePath": {
+      "capture": "materials/baseline/capture.ltx",
+      "elf": "materials/baseline/image.elf"
+    }
+  },
+  "roster": [
+    {
+      "candidateId": "C-DRIVE",
+      "claimedName": "drive-latency-probe",
+      "group": "驱动一组·甲",
+      "note": "会上报告最早出现驱动延迟"
+    },
+    {
+      "candidateId": "C-SENSOR",
+      "claimedName": "sensor-reading-probe",
+      "group": "传感一组·乙",
+      "note": "会上报告最先出现传感器读数变化"
+    },
+    {
+      "candidateId": "C-NAME-A",
+      "claimedName": "gate-v3",
+      "group": "控制二组·甲",
+      "note": null
+    },
+    {
+      "candidateId": "C-NAME-B",
+      "claimedName": "gate-v3",
+      "group": "控制二组·乙",
+      "note": "与 C-NAME-A 同名但提交内容不同"
+    },
+    {
+      "candidateId": "C-STRAY",
+      "claimedName": "plan-package-07",
+      "group": "计划协同组",
+      "note": "误交一份独立验收计划"
+    },
+    {
+      "candidateId": "C-WILD",
+      "claimedName": "wild-collection-09",
+      "group": "采集三组",
+      "note": "含未解释采集"
+    },
+    {
+      "candidateId": "C-BROKEN",
+      "claimedName": "broken-material-12",
+      "group": "材料核验组",
+      "note": "送达采集与 ELF 构建身份不符"
+    },
+    {
+      "candidateId": "C-MISSING",
+      "claimedName": "not-delivered-11",
+      "group": "漏交组",
+      "note": "已列入本轮选定集合但未送达材料"
+    }
+  ],
+  "deliveries": [
+    {
+      "candidateId": "C-DRIVE",
+      "claimedName": "drive-latency-probe",
+      "deliveryId": "DLV-DRIVE-01",
+      "group": "驱动一组·甲",
+      "paths": {
+        "capture": "materials/C-DRIVE/inbox/capture.ltx",
+        "elf": "materials/C-DRIVE/inbox/image.elf"
+      },
+      "provenance": {
+        "operator": "驱动一组·甲",
+        "runId": "DRV-RUN-01",
+        "source": "评审会收件箱原始提交目录"
+      },
+      "submissionId": "SUB-DRV-01"
+    },
+    {
+      "candidateId": "C-DRIVE",
+      "claimedName": "drive-latency-probe",
+      "deliveryId": "DLV-DRIVE-02-RESEND",
+      "group": "驱动一组·甲",
+      "paths": {
+        "capture": "materials/C-DRIVE/resend/capture.ltx",
+        "elf": "materials/C-DRIVE/resend/image.elf"
+      },
+      "provenance": {
+        "operator": "驱动一组·甲",
+        "runId": "DRV-RUN-01",
+        "source": "会后重送的同一次提交（resend 副本）"
+      },
+      "submissionId": "SUB-DRV-01"
+    },
+    {
+      "candidateId": "C-SENSOR",
+      "claimedName": "sensor-reading-probe",
+      "deliveryId": "DLV-SENSOR-01",
+      "group": "传感一组·乙",
+      "paths": {
+        "capture": "materials/C-SENSOR/capture.ltx",
+        "elf": "materials/C-SENSOR/image.elf"
+      },
+      "provenance": {
+        "operator": "传感一组·乙",
+        "runId": "SNS-RUN-01",
+        "source": "传感一组台架导出"
+      },
+      "submissionId": "SUB-SNS-01"
+    },
+    {
+      "candidateId": "C-NAME-A",
+      "claimedName": "gate-v3",
+      "deliveryId": "DLV-NAME-A-01",
+      "group": "控制二组·甲",
+      "paths": {
+        "capture": "materials/C-NAME-A/capture.ltx",
+        "elf": "materials/C-NAME-A/image.elf"
+      },
+      "provenance": {
+        "operator": "控制二组·甲",
+        "runId": "GATEV3-A",
+        "source": "控制二组·甲 提交目录"
+      },
+      "submissionId": "SUB-GATE-A"
+    },
+    {
+      "candidateId": "C-NAME-B",
+      "claimedName": "gate-v3",
+      "deliveryId": "DLV-NAME-B-01",
+      "group": "控制二组·乙",
+      "paths": {
+        "capture": "materials/C-NAME-B/capture.ltx",
+        "elf": "materials/C-NAME-B/image.elf"
+      },
+      "provenance": {
+        "operator": "控制二组·乙",
+        "runId": "GATEV3-B",
+        "source": "控制二组·乙 提交目录"
+      },
+      "submissionId": "SUB-GATE-B"
+    },
+    {
+      "candidateId": "C-STRAY",
+      "claimedName": "plan-package-07",
+      "deliveryId": "DLV-STRAY-01",
+      "group": "计划协同组",
+      "paths": {
+        "capture": "materials/C-STRAY/capture.ltx",
+        "elf": "materials/C-STRAY/image.elf"
+      },
+      "provenance": {
+        "operator": "计划协同组",
+        "runId": "PLAN-07",
+        "source": "计划协同组提交（随包夹带独立计划）"
+      },
+      "submissionId": "SUB-STRAY-07"
+    },
+    {
+      "candidateId": "C-WILD",
+      "claimedName": "wild-collection-09",
+      "deliveryId": "DLV-WILD-01",
+      "group": "采集三组",
+      "paths": {
+        "capture": "materials/C-WILD/capture.ltx",
+        "elf": "materials/C-WILD/image.elf"
+      },
+      "provenance": {
+        "operator": "采集三组",
+        "runId": "WILD-09",
+        "source": "采集三组台架导出（附加文本来源未说明）"
+      },
+      "submissionId": "SUB-WILD-09"
+    },
+    {
+      "candidateId": "C-BROKEN",
+      "claimedName": "broken-material-12",
+      "deliveryId": "DLV-BROKEN-01",
+      "group": "材料核验组",
+      "paths": {
+        "capture": "materials/C-BROKEN/capture.ltx",
+        "elf": "materials/C-BROKEN/image.elf"
+      },
+      "provenance": {
+        "operator": "材料核验组",
+        "runId": "BROKEN-12",
+        "source": "材料核验组交来的候选包（采集与映像不配套）"
+      },
+      "submissionId": "SUB-BROKEN-12"
+    }
+  ],
+  "materials": [
+    {
+      "build": "977766edea996fcd893f307ab2a80dd09cc6876b",
+      "candidateId": "C-DRIVE",
+      "captureField": "material-capture-1",
+      "captureSha256": "6996b7a9fa40b4db1048f8c06d1081c1f5fdd08362be5b546a183c748a990982",
+      "collapseReason": "registered-resend",
+      "collapsedDeliveryIds": [
+        "DLV-DRIVE-02-RESEND"
+      ],
+      "elfField": "material-elf-1",
+      "elfSha256": "6218d5470a1faca654617c7af5e526d47f30bcae61c29add8a966e15c47e5dbf",
+      "fingerprintKey": "6996b7a9fa40b4db1048f8c06d1081c1f5fdd08362be5b546a183c748a990982|6218d5470a1faca654617c7af5e526d47f30bcae61c29add8a966e15c47e5dbf",
+      "index": 1,
+      "materialId": "M1",
+      "rate": 1000,
+      "records": 18,
+      "sources": [
+        {
+          "deliveryId": "DLV-DRIVE-01",
+          "provenance": {
+            "operator": "驱动一组·甲",
+            "runId": "DRV-RUN-01",
+            "source": "评审会收件箱原始提交目录"
+          },
+          "role": "primary",
+          "sourcePath": {
+            "capture": "materials/C-DRIVE/inbox/capture.ltx",
+            "elf": "materials/C-DRIVE/inbox/image.elf"
+          },
+          "submissionId": "SUB-DRV-01"
+        },
+        {
+          "deliveryId": "DLV-DRIVE-02-RESEND",
+          "provenance": {
+            "operator": "驱动一组·甲",
+            "runId": "DRV-RUN-01",
+            "source": "会后重送的同一次提交（resend 副本）"
+          },
+          "role": "resubmission",
+          "sourcePath": {
+            "capture": "materials/C-DRIVE/resend/capture.ltx",
+            "elf": "materials/C-DRIVE/resend/image.elf"
+          },
+          "submissionId": "SUB-DRV-01"
+        }
+      ],
+      "variantId": "v1"
+    },
+    {
+      "build": "e31b873ea3a75927a2daaf2538b26bf33b7b1f1a",
+      "candidateId": "C-SENSOR",
+      "captureField": "material-capture-2",
+      "captureSha256": "4756f27e2165a3028203e0d13ada3539affb850aac4ae598b41336d5ab7b9bec",
+      "collapseReason": null,
+      "collapsedDeliveryIds": [],
+      "elfField": "material-elf-2",
+      "elfSha256": "56194f56ca48a01e3c52cb7e9eb309ee9b6e5be3eb2a9aaff67bb149733b260b",
+      "fingerprintKey": "4756f27e2165a3028203e0d13ada3539affb850aac4ae598b41336d5ab7b9bec|56194f56ca48a01e3c52cb7e9eb309ee9b6e5be3eb2a9aaff67bb149733b260b",
+      "index": 2,
+      "materialId": "M2",
+      "rate": 1000,
+      "records": 18,
+      "sources": [
+        {
+          "deliveryId": "DLV-SENSOR-01",
+          "provenance": {
+            "operator": "传感一组·乙",
+            "runId": "SNS-RUN-01",
+            "source": "传感一组台架导出"
+          },
+          "role": "primary",
+          "sourcePath": {
+            "capture": "materials/C-SENSOR/capture.ltx",
+            "elf": "materials/C-SENSOR/image.elf"
+          },
+          "submissionId": "SUB-SNS-01"
+        }
+      ],
+      "variantId": "v1"
+    },
+    {
+      "build": "cd00958d79f2f6b9e28e77bf0195b0e47045c1ce",
+      "candidateId": "C-NAME-A",
+      "captureField": "material-capture-3",
+      "captureSha256": "e0052bd8f58646c7f25154eca2c1a485d3a860dcf1e157d4fedf50303deccf7b",
+      "collapseReason": null,
+      "collapsedDeliveryIds": [],
+      "elfField": "material-elf-3",
+      "elfSha256": "a447e35dda3f0f1747f6b33e7c14eda84bfc3c48fa7b736a32e80a410c40c617",
+      "fingerprintKey": "e0052bd8f58646c7f25154eca2c1a485d3a860dcf1e157d4fedf50303deccf7b|a447e35dda3f0f1747f6b33e7c14eda84bfc3c48fa7b736a32e80a410c40c617",
+      "index": 3,
+      "materialId": "M3",
+      "rate": 1000,
+      "records": 18,
+      "sources": [
+        {
+          "deliveryId": "DLV-NAME-A-01",
+          "provenance": {
+            "operator": "控制二组·甲",
+            "runId": "GATEV3-A",
+            "source": "控制二组·甲 提交目录"
+          },
+          "role": "primary",
+          "sourcePath": {
+            "capture": "materials/C-NAME-A/capture.ltx",
+            "elf": "materials/C-NAME-A/image.elf"
+          },
+          "submissionId": "SUB-GATE-A"
+        }
+      ],
+      "variantId": "v1"
+    },
+    {
+      "build": "2d41469b04e4908fdad81ecbe796583340f4974b",
+      "candidateId": "C-NAME-B",
+      "captureField": "material-capture-4",
+      "captureSha256": "b1e3450d24602d4b7acdc62e8e234c5154cd4f6703650ca3f0a74ca91ffd8780",
+      "collapseReason": null,
+      "collapsedDeliveryIds": [],
+      "elfField": "material-elf-4",
+      "elfSha256": "7163ae97d2019f1bdeefa2ada7cc180baa6daa0fd357ff970ac2c0f7cadd1774",
+      "fingerprintKey": "b1e3450d24602d4b7acdc62e8e234c5154cd4f6703650ca3f0a74ca91ffd8780|7163ae97d2019f1bdeefa2ada7cc180baa6daa0fd357ff970ac2c0f7cadd1774",
+      "index": 4,
+      "materialId": "M4",
+      "rate": 1000,
+      "records": 18,
+      "sources": [
+        {
+          "deliveryId": "DLV-NAME-B-01",
+          "provenance": {
+            "operator": "控制二组·乙",
+            "runId": "GATEV3-B",
+            "source": "控制二组·乙 提交目录"
+          },
+          "role": "primary",
+          "sourcePath": {
+            "capture": "materials/C-NAME-B/capture.ltx",
+            "elf": "materials/C-NAME-B/image.elf"
+          },
+          "submissionId": "SUB-GATE-B"
+        }
+      ],
+      "variantId": "v1"
+    },
+    {
+      "build": "76fd818377f4683c10d539b98d1fde65046b6ad1",
+      "candidateId": "C-STRAY",
+      "captureField": "material-capture-5",
+      "captureSha256": "6bffc72441e000bbdd5468696b5d2583f1a6fa407b9d8c2b169740bdf774b45a",
+      "collapseReason": null,
+      "collapsedDeliveryIds": [],
+      "elfField": "material-elf-5",
+      "elfSha256": "45cf35bd7348a1aefd18864e3c8f1028a49f9dc7ed770f61f395d7746f33b752",
+      "fingerprintKey": "6bffc72441e000bbdd5468696b5d2583f1a6fa407b9d8c2b169740bdf774b45a|45cf35bd7348a1aefd18864e3c8f1028a49f9dc7ed770f61f395d7746f33b752",
+      "index": 5,
+      "materialId": "M5",
+      "rate": 1000,
+      "records": 18,
+      "sources": [
+        {
+          "deliveryId": "DLV-STRAY-01",
+          "provenance": {
+            "operator": "计划协同组",
+            "runId": "PLAN-07",
+            "source": "计划协同组提交（随包夹带独立计划）"
+          },
+          "role": "primary",
+          "sourcePath": {
+            "capture": "materials/C-STRAY/capture.ltx",
+            "elf": "materials/C-STRAY/image.elf"
+          },
+          "submissionId": "SUB-STRAY-07"
+        }
+      ],
+      "variantId": "v1"
+    },
+    {
+      "build": "76fd818377f4683c10d539b98d1fde65046b6ad1",
+      "candidateId": "C-WILD",
+      "captureField": "material-capture-6",
+      "captureSha256": "b52bff8fd7894ae9c39a4b6e808a70d102527822f47a00209948f0f2d85028cc",
+      "collapseReason": null,
+      "collapsedDeliveryIds": [],
+      "elfField": "material-elf-6",
+      "elfSha256": "45cf35bd7348a1aefd18864e3c8f1028a49f9dc7ed770f61f395d7746f33b752",
+      "fingerprintKey": "b52bff8fd7894ae9c39a4b6e808a70d102527822f47a00209948f0f2d85028cc|45cf35bd7348a1aefd18864e3c8f1028a49f9dc7ed770f61f395d7746f33b752",
+      "index": 6,
+      "materialId": "M6",
+      "rate": 1000,
+      "records": 20,
+      "sources": [
+        {
+          "deliveryId": "DLV-WILD-01",
+          "provenance": {
+            "operator": "采集三组",
+            "runId": "WILD-09",
+            "source": "采集三组台架导出（附加文本来源未说明）"
+          },
+          "role": "primary",
+          "sourcePath": {
+            "capture": "materials/C-WILD/capture.ltx",
+            "elf": "materials/C-WILD/image.elf"
+          },
+          "submissionId": "SUB-WILD-09"
+        }
+      ],
+      "variantId": "v1"
+    }
+  ],
+  "deliveryFailures": [
+    {
+      "candidateId": "C-BROKEN",
+      "code": "build-mismatch",
+      "deliveryId": "DLV-BROKEN-01",
+      "message": "采集构建 ID 与提交的 ELF 不相符",
+      "stage": "identity"
+    }
+  ]
+}

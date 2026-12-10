@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "round": "pq-20261210-002-009",
+  "title": "2026-12-10 船闸台架评审会·同一轮多候选对照",
+  "campaign": "indoor-canal",
+  "issuedAt": "2026-12-10T10:00:00+08:00",
+  "plan": "plan.json",
+  "baseline": {
+    "id": "B0-common-run",
+    "label": "共同基准运行 B0（基准组同一段台架运行）",
+    "group": "基准组",
+    "capture": "materials/baseline/capture.ltx",
+    "elf": "materials/baseline/image.elf",
+    "provenance": {
+      "source": "台架导出 LSC1 采集与受审 ELF，评审会前冻结",
+      "runId": "B0-20261210-009",
+      "operator": "基准组",
+      "note": "本轮全部候选对照所依据的唯一次基准运行与同一套验收计划"
+    }
+  },
+  "roster": [
+    {
+      "candidateId": "C-DRIVE",
+      "claimedName": "drive-latency-probe",
+      "group": "驱动一组·甲",
+      "note": "会上报告最早出现驱动延迟"
+    },
+    {
+      "candidateId": "C-SENSOR",
+      "claimedName": "sensor-reading-probe",
+      "group": "传感一组·乙",
+      "note": "会上报告最先出现传感器读数变化"
+    },
+    {
+      "candidateId": "C-NAME-A",
+      "claimedName": "gate-v3",
+      "group": "控制二组·甲"
+    },
+    {
+      "candidateId": "C-NAME-B",
+      "claimedName": "gate-v3",
+      "group": "控制二组·乙",
+      "note": "与 C-NAME-A 同名但提交内容不同"
+    },
+    {
+      "candidateId": "C-STRAY",
+      "claimedName": "plan-package-07",
+      "group": "计划协同组",
+      "note": "误交一份独立验收计划"
+    },
+    {
+      "candidateId": "C-WILD",
+      "claimedName": "wild-collection-09",
+      "group": "采集三组",
+      "note": "含未解释采集"
+    },
+    {
+      "candidateId": "C-BROKEN",
+      "claimedName": "broken-material-12",
+      "group": "材料核验组",
+      "note": "送达采集与 ELF 构建身份不符"
+    },
+    {
+      "candidateId": "C-MISSING",
+      "claimedName": "not-delivered-11",
+      "group": "漏交组",
+      "note": "已列入本轮选定集合但未送达材料"
+    }
+  ],
+  "submissions": [
+    {
+      "deliveryId": "DLV-DRIVE-01",
+      "submissionId": "SUB-DRV-01",
+      "candidateId": "C-DRIVE",
+      "capture": "materials/C-DRIVE/inbox/capture.ltx",
+      "elf": "materials/C-DRIVE/inbox/image.elf",
+      "provenance": {
+        "source": "评审会收件箱原始提交目录",
+        "runId": "DRV-RUN-01",
+        "operator": "驱动一组·甲"
+      }
+    },
+    {
+      "deliveryId": "DLV-DRIVE-02-RESEND",
+      "submissionId": "SUB-DRV-01",
+      "candidateId": "C-DRIVE",
+      "capture": "materials/C-DRIVE/resend/capture.ltx",
+      "elf": "materials/C-DRIVE/resend/image.elf",
+      "provenance": {
+        "source": "会后重送的同一次提交（resend 副本）",
+        "runId": "DRV-RUN-01",
+        "operator": "驱动一组·甲"
+      }
+    },
+    {
+      "deliveryId": "DLV-SENSOR-01",
+      "submissionId": "SUB-SNS-01",
+      "candidateId": "C-SENSOR",
+      "capture": "materials/C-SENSOR/capture.ltx",
+      "elf": "materials/C-SENSOR/image.elf",
+      "provenance": {
+        "source": "传感一组台架导出",
+        "runId": "SNS-RUN-01",
+        "operator": "传感一组·乙"
+      }
+    },
+    {
+      "deliveryId": "DLV-NAME-A-01",
+      "submissionId": "SUB-GATE-A",
+      "candidateId": "C-NAME-A",
+      "capture": "materials/C-NAME-A/capture.ltx",
+      "elf": "materials/C-NAME-A/image.elf",
+      "provenance": {
+        "source": "控制二组·甲 提交目录",
+        "runId": "GATEV3-A",
+        "operator": "控制二组·甲"
+      }
+    },
+    {
+      "deliveryId": "DLV-NAME-B-01",
+      "submissionId": "SUB-GATE-B",
+      "candidateId": "C-NAME-B",
+      "capture": "materials/C-NAME-B/capture.ltx",
+      "elf": "materials/C-NAME-B/image.elf",
+      "provenance": {
+        "source": "控制二组·乙 提交目录",
+        "runId": "GATEV3-B",
+        "operator": "控制二组·乙"
+      }
+    },
+    {
+      "deliveryId": "DLV-STRAY-01",
+      "submissionId": "SUB-STRAY-07",
+      "candidateId": "C-STRAY",
+      "capture": "materials/C-STRAY/capture.ltx",
+      "elf": "materials/C-STRAY/image.elf",
+      "independentPlans": [
+        "materials/C-STRAY/independent-plan.json"
+      ],
+      "provenance": {
+        "source": "计划协同组提交（随包夹带独立计划）",
+        "runId": "PLAN-07",
+        "operator": "计划协同组"
+      }
+    },
+    {
+      "deliveryId": "DLV-WILD-01",
+      "submissionId": "SUB-WILD-09",
+      "candidateId": "C-WILD",
+      "capture": "materials/C-WILD/capture.ltx",
+      "elf": "materials/C-WILD/image.elf",
+      "attachments": [
+        {
+          "path": "materials/C-WILD/extra-export.txt"
+        }
+      ],
+      "provenance": {
+        "source": "采集三组台架导出（附加文本来源未说明）",
+        "runId": "WILD-09",
+        "operator": "采集三组"
+      }
+    },
+    {
+      "deliveryId": "DLV-BROKEN-01",
+      "submissionId": "SUB-BROKEN-12",
+      "candidateId": "C-BROKEN",
+      "capture": "materials/C-BROKEN/capture.ltx",
+      "elf": "materials/C-BROKEN/image.elf",
+      "provenance": {
+        "source": "材料核验组交来的候选包（采集与映像不配套）",
+        "runId": "BROKEN-12",
+        "operator": "材料核验组"
+      }
+    }
+  ]
+}

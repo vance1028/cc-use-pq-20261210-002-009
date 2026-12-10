@@ -6,6 +6,17 @@ import { dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { check, sha256, TrialError } from '../contracts.mjs';
 
+export function readPrefix(path, length) {
+  const reference = openSync(path, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0));
+  try {
+    const bytes = Buffer.alloc(length);
+    const received = readSync(reference, bytes, 0, length, null);
+    return bytes.subarray(0, received);
+  } finally {
+    closeSync(reference);
+  }
+}
+
 export function loadFile(path, limit) {
   const reference = openSync(path, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0));
   try {

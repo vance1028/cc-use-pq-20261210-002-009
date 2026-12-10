@@ -1,0 +1,3 @@
+# 采集三组随台架导出附带的额外文本
+batch=WILD-EXTRA-20261210 operator=unknown
+note: 该附加导出未在交接清单中说明来源与对应序号范围

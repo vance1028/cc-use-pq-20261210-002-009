@@ -39,15 +39,20 @@ export function checked(command, args, options = {}) {
   return result.stdout;
 }
 
-export function compile(directory, shift) {
-  const file = join(directory, `bench-${shift}.elf`);
+export function compileBuild(directory, { tag = 'build', shift = 0, levelBias = 0 } = {}) {
+  const file = join(directory, `bench-${tag}.elf`);
   checked('clang', ['-Wall', '-Wextra', '-Werror', '-g', '-O1', '-fPIE', '-pie',
-    '-Wl,--build-id=sha1', `-DBENCH_SHIFT=${shift}`, '-o', file, bench, '-ldl']);
+    '-Wl,--build-id=sha1', `-DBENCH_SHIFT=${shift}`, `-DBENCH_LEVEL_BIAS=${levelBias}`,
+    '-o', file, bench, '-ldl']);
   const bytes = readFileSync(file);
   const image = new BenchImage(bytes);
   const listing = checked('readelf', ['-n', file]);
   if (!listing.includes('Build ID: ' + image.buildId)) throw new Error('readelf build ID mismatch');
   return { file, bytes, image };
+}
+
+export function compile(directory, shift) {
+  return compileBuild(directory, { tag: `shift-${shift}`, shift });
 }
 
 export function sample(build, mode = 'normal') {

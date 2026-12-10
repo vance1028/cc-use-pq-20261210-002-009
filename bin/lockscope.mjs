@@ -5,8 +5,13 @@ import { captureLimits } from '../capture/frames.mjs';
 import { check, decimal, integer, jsonBytes, TrialError } from '../contracts.mjs';
 import { reviewWindow } from '../trial/window.mjs';
 import { explain } from '../vault/paired-trial.mjs';
-import { archiveFile, loadFile } from '../vault/files.mjs';
+import { archiveFile, loadFile, readPrefix } from '../vault/files.mjs';
 import { inspectProof, planLimit, produceProof, proofLimit, replayProof } from '../vault/proof.mjs';
+import { writeFileSync } from 'node:fs';
+import {
+  buildRoundFromManifest, replayRoundArchive, inspectRoundArchive,
+  checkReceipt, ROUND_MAGIC, roundArchiveLimit
+} from '../round/index.mjs';
 
 function loadCapture(path) {
   return loadFile(path, captureLimits.bytes);
@@ -26,8 +31,106 @@ function runCompare([config, captureA, imageA, captureB, imageB, out]) {
 }
 
 function runVerify([file, expected]) {
+  if (readPrefix(file, 4).equals(ROUND_MAGIC)) {
+    return runRoundVerify([file, expected]);
+  }
   const { digest, report } = replayProof(loadFile(file, proofLimit), expected);
   return { digest, campaign: report.campaign, decision: report.decision, envelope: report.envelope, lanes: report.lanes, verified: true };
+}
+
+function runManifest([file, expected]) {
+  if (readPrefix(file, 4).equals(ROUND_MAGIC)) {
+    return runRoundInspect([file, expected]);
+  }
+  return inspectProof(loadFile(file, proofLimit), expected);
+}
+
+function resolveRoundExternal(external) {
+  if (/^[0-9a-f]{64}$/.test(external)) {
+    return { kind: 'digest', digest: external };
+  }
+  const receipt = jsonBytes(loadFile(external, 256 * 1024), '轮次收据');
+  check(receipt?.format === 'lockscope-round-receipt', 'invalid-receipt',
+    'round-verify 的第二个参数须为 64 位档案摘要或 lockscope-round-receipt 收据 JSON');
+  return { kind: 'receipt', receipt };
+}
+
+function roundVerifyOutput(digest, report, receiptCheck) {
+  return {
+    verified: true,
+    digest,
+    round: report.round,
+    campaign: report.campaign,
+    reviewStatus: report.audit.reviewStatus,
+    receipt: receiptCheck,
+    audit: {
+      reviewStatus: report.audit.reviewStatus,
+      rosterCount: report.audit.rosterCount,
+      comparedVariantCount: report.audit.comparedVariantCount,
+      countsByEndState: report.audit.countsByEndState,
+      findings: report.findings
+    },
+    panel: report.panel
+  };
+}
+
+function runRound([manifestPath, out]) {
+  const result = buildRoundFromManifest(manifestPath);
+  const save = archiveFile(out, result.bytes, roundArchiveLimit);
+  const receiptPath = out.endsWith('.lrround')
+    ? `${out.slice(0, -'.lrround'.length)}.receipt.json`
+    : `${out}.receipt.json`;
+  writeFileSync(receiptPath, `${JSON.stringify(result.receipt, null, 2)}\n`);
+  return {
+    state: save.state,
+    digest: save.digest,
+    archive: out,
+    receipt: receiptPath,
+    round: result.report.round,
+    campaign: result.report.campaign,
+    reviewStatus: result.report.audit.reviewStatus,
+    rosterCount: result.report.audit.rosterCount,
+    deliveryCount: result.report.audit.deliveryCount,
+    comparedCandidateCount: result.report.audit.comparedCandidateCount,
+    comparedVariantCount: result.report.audit.comparedVariantCount,
+    countsByEndState: result.report.audit.countsByEndState,
+    findings: result.report.findings,
+    panel: result.report.panel
+  };
+}
+
+function runRoundVerify([file, external]) {
+  const bytes = loadFile(file, roundArchiveLimit);
+  const resolved = resolveRoundExternal(external);
+  if (resolved.kind === 'digest') {
+    const { digest, report } = replayRoundArchive(bytes, resolved.digest);
+    return roundVerifyOutput(digest, report, null);
+  }
+  const { digest, report } = replayRoundArchive(bytes);
+  const findings = checkReceipt(report, resolved.receipt, digest);
+  return roundVerifyOutput(digest, report, {
+    mode: 'receipt',
+    receiptRound: resolved.receipt.round,
+    ok: findings.length === 0,
+    findings
+  });
+}
+
+function runRoundInspect([file, expected]) {
+  const bytes = loadFile(file, roundArchiveLimit);
+  const { digest, dossier } = inspectRoundArchive(bytes, expected);
+  return {
+    digest,
+    format: dossier.format,
+    round: dossier.round,
+    campaign: dossier.campaign,
+    plan: dossier.plan,
+    baseline: dossier.baseline,
+    roster: dossier.roster,
+    deliveries: dossier.deliveries,
+    materials: dossier.materials,
+    deliveryFailures: dossier.deliveryFailures
+  };
 }
 
 function runExplain([file, expected, side, input]) {
@@ -92,14 +195,40 @@ const strategies = new Map([
     run: runCompare
   }],
   ['verify', {
-    command: 'verify <档案> <外部摘要>',
+    command: 'verify <档案> <外部摘要>（自动识别 LPR1 成对档案与 LRR1 轮次档案）',
     arity: 2,
     run: runVerify
   }],
   ['manifest', {
-    command: 'manifest <档案> <外部摘要>',
+    command: 'manifest <档案> <外部摘要>（自动识别 LPR1 与 LRR1）',
     arity: 2,
-    run: ([file, expected]) => inspectProof(loadFile(file, proofLimit), expected)
+    run: runManifest
+  }],
+  ['round', {
+    command: 'round <轮次清单.json> <输出.lrround>：登记去重、钉扎唯一基准、逐候选对照并封存轮次档案',
+    arity: 2,
+    run: runRound
+  }],
+  ['round-review', {
+    command: 'round-review <轮次清单.json> <输出.lrround>（round 的别名）',
+    arity: 2,
+    run: runRound
+  }],
+  ['round-verify', {
+    command: 'round-verify <轮次档案.lrround> <外部SHA256|轮次收据.json>：从全部来件重算并核对候选集合与基准',
+    arity: 2,
+    run: runRoundVerify
+  }],
+  ['round-audit', {
+    command: 'round-audit <轮次档案.lrround> <轮次收据.json>（round-verify 收据模式别名）',
+    arity: 2,
+    run: runRoundVerify
+  }],
+  ['round-inspect', {
+    command: 'round-inspect <轮次档案.lrround> [外部SHA256]：读取轮次清单、基准与候选材料身份',
+    minArity: 1,
+    maxArity: 2,
+    run: runRoundInspect
   }],
   ['explain', {
     command: 'explain <档案> <外部摘要> <baseline|candidate> <序号>',
@@ -107,6 +236,11 @@ const strategies = new Map([
     run: runExplain
   }]
 ]);
+
+function routeMatches(route, argc) {
+  if (route.arity !== undefined) return route.arity === argc;
+  return argc >= route.minArity && argc <= route.maxArity;
+}
 
 function usage() {
   return [...strategies.values()].map(x => 'node bin/lockscope.mjs ' + x.command).join('\n');
@@ -118,7 +252,7 @@ function run([name, ...args]) {
     return;
   }
   const route = strategies.get(name);
-  check(route && route.arity === args.length, 'usage', usage());
+  check(route && routeMatches(route, args.length), 'usage', usage());
   console.log(JSON.stringify(route.run(args), null, 2));
 }
 

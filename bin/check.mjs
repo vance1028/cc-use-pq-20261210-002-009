@@ -9,7 +9,7 @@ assert.deepEqual(lock.packages[''].engines, manifest.engines);
 assert.equal(lock.packages[''].version, manifest.version);
 assert.equal(lock.lockfileVersion, 3);
 const sources = ['contracts.mjs'];
-for (const root of ['bin', 'capture', 'timing', 'trial', 'decision', 'vault', 'demo', 'tests']) {
+for (const root of ['bin', 'capture', 'timing', 'trial', 'decision', 'vault', 'round', 'demo', 'fixtures', 'tests']) {
   for (const item of readdirSync(root, { recursive: true, withFileTypes: true })) {
     if (item.isFile() && item.name.endsWith('.mjs')) sources.push(join(item.parentPath, item.name));
   }
